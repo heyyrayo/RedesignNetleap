@@ -1,0 +1,119 @@
+/* Simple navigation bar */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.Navbar {
+    background: #f4f7fb;
+    padding: 16px 5%;
+}
+
+.Navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: nowrap;
+}
+
+.Navbar .brand {
+    flex: 0 0 auto;
+    padding: 0;
+}
+
+.Navbar .brand img {
+    display: block;
+    width: 110px;
+    height: auto;
+}
+
+.Navbar nav > ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0 auto 0 0;
+    padding: 0;
+}
+
+.Navbar li {
+    position: relative;
+}
+
+.Navbar a {
+    display: block;
+    padding: 10px 14px;
+    color: #26364a;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.Navbar a:hover,
+.Navbar a:focus {
+    color: #fff;
+    background: #1769aa;
+}
+
+.Navbar li ul {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    padding: 6px;
+    margin: 0;
+    list-style: none;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px #14283d26;
+}
+
+.Navbar li:hover > ul,
+.Navbar li:focus-within > ul {
+    display: block;
+}
+
+.Navbar h3 {
+    margin: 0;
+    color: #26364a;
+    font-size: 16px;
+}
+
+.Navbar .btn {
+    padding: 11px 16px;
+    color: #fff;
+    background: #1769aa;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.Navbar .btn:hover {
+    background: #105486;
+}
+
+@media (max-width: 700px) {
+    .Navbar nav,
+    .Navbar nav > ul {
+        justify-content: center;
+    }
+
+    .Navbar nav {
+        flex-wrap: wrap;
+    }
+
+    .Navbar nav > ul {
+        flex-wrap: wrap;
+        margin-right: 0;
+    }
+
+    .Navbar {
+        text-align: center;
+    }
+}
