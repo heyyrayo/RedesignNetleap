@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Helpers
+  // Simple contact settings (update here if phone or email changes)
+  const WHATSAPP_NUMBER = "918329349481";
+  const CONTACT_EMAIL = "nitsmrkt@gmail.com";
+
+  // Small helper shortcuts
   const $ = (sel, parent = document) => parent.querySelector(sel);
   const $$ = (sel, parent = document) => Array.from(parent.querySelectorAll(sel));
 
@@ -16,15 +20,23 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function sendWhatsApp(message) {
-    const url = `https://wa.me/918329349481?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
   function sendEmail(subject, body) {
-    window.location.href = `mailto:nitsmrkt@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
-  // Theme toggle (light default, dark optional)
+  function showToast(el, message, type = "success") {
+    if (!el) return;
+    el.className = `form-toast ${type === "error" ? "is-error" : "is-success"}`;
+    el.textContent = message;
+    el.hidden = false;
+    setTimeout(() => { el.hidden = true; }, 5000);
+  }
+
+  // Light / Dark theme toggle
   const themeBtn = $("#themeToggle");
   const themeIcon = $("#themeIcon");
 
@@ -42,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTheme(next);
   });
 
-  // Active navbar link and More dropdown
+  // Highlight active page link in navbar
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
   const moreDropdown = $("#navMore");
   const moreBtn = $(".nav-dropdown-btn", moreDropdown || document);
@@ -75,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Mobile menu and sticky header
+  // Mobile menu and back-to-top button
   const header = $("#siteHeader");
   const menuToggle = $("#menuToggle");
   const navLinks = $("#navLinks");
@@ -107,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  // Fade-in on scroll (always falls back to visible)
+  // Simple scroll fade-in (always falls back to visible)
   const revealEls = $$(".reveal");
   if (revealEls.length) {
     document.documentElement.classList.add("js-ready");
@@ -138,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => revealEls.forEach((el) => el.classList.add("in-view")), 600);
   }
 
-  // Stat counters
+  // Animated number counters
   const counters = $$(".counter");
   function countUp(el) {
     const target = Number(el.dataset.target || 0);
@@ -166,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
     counters.forEach((c) => obs.observe(c));
   }
 
-  // Courses filter and search
+  // Courses filter and search (courses.html)
   const coursePills = $$(".course-toolbar .filter-pill");
   const courseSearch = $("#courseSearch");
   const courseCards = $$(".course-card");
@@ -213,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Inquire buttons route to contact page with course selected
+  // "Inquire Now" buttons open contact page with that course already selected
   $$(".inquire-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const val = btn.dataset.select;
@@ -230,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Gallery filter
+  // Gallery category filter (gallery.html)
   const galleryFilters = $$("[data-gallery-filter]");
   const galleryCards = $$(".gallery-item-card");
 
@@ -247,7 +259,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Lightbox viewer
+  // Fullscreen photo viewer (gallery & placements)
   const lightbox = $("#lightboxModal");
   const lightboxImg = $("#lightboxImg");
   const lightboxLabel = $("#lightboxLabel");
@@ -293,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $$("[data-close-lightbox]").forEach((el) => el.addEventListener("click", () => closeModal(lightbox)));
 
-  // Events filter and details modal
+  // Events filter and popup modal (events.html)
   const eventFilters = $$("[data-event-filter]");
   const eventCards = $$(".event-card");
   const eventEmpty = $("#eventEmpty");
@@ -331,7 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $$("[data-open-event]").forEach((btn) => btn.addEventListener("click", () => openModal(eventModal)));
   $$("[data-close-event]").forEach((el) => el.addEventListener("click", () => closeModal(eventModal)));
 
-  // Internship application modal
+  // Internship apply popup (career.html)
   const applyModal = $("#applyModal");
   const applyDomain = $("#applyDomain");
   const applyForm = $("#applyForm");
@@ -340,6 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $$("[data-apply-domain]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (applyDomain) applyDomain.value = btn.dataset.applyDomain || "";
+      if (applyToast) applyToast.hidden = true;
       openModal(applyModal);
       setTimeout(() => $("#applicantName")?.focus(), 100);
     });
@@ -353,53 +366,62 @@ document.addEventListener("DOMContentLoaded", () => {
     const phone = $("#applicantPhone")?.value.trim() || "";
     const duration = $("#applicantDuration")?.value || "6 Months";
     const domain = applyDomain?.value || "";
-    return { domain, text: `Internship Application\nDomain: ${domain}\nDuration: ${duration}\nName: ${name}\nEmail: ${email}\nMobile: ${phone}` };
+    return {
+      domain,
+      text: `Internship Application\nDomain: ${domain}\nDuration: ${duration}\nName: ${name}\nEmail: ${email}\nMobile: ${phone}`
+    };
   }
 
   applyForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     sendWhatsApp(getApplyText().text);
-    if (applyToast) {
-      applyToast.textContent = "Opening WhatsApp with your application...";
-      applyToast.hidden = false;
-    }
+    showToast(applyToast, "Opening WhatsApp with your application...");
   });
 
   $("#applyEmailBtn")?.addEventListener("click", () => {
     if (!applyForm?.reportValidity()) return;
     const { domain, text } = getApplyText();
     sendEmail(`Internship Application - ${domain}`, text);
-    if (applyToast) {
-      applyToast.textContent = "Opening email app...";
-      applyToast.hidden = false;
-    }
+    showToast(applyToast, "Opening your email app...");
   });
 
-  // Notification modal
-  const notifModal = $("#notifModal");
-  $("#openNotifBtn")?.addEventListener("click", () => openModal(notifModal));
-  $$("[data-close-modal]").forEach((el) => el.addEventListener("click", () => closeModal(notifModal)));
+  // Share Your Review form (placements.html -> sends on WhatsApp)
+  const reviewForm = $("#reviewForm");
+  const reviewToast = $("#reviewToast");
+  const ratingInput = $("#reviewRating");
+  const starButtons = $$("#starPicker button");
 
-  // Global keyboard shortcuts
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      [lightbox, notifModal, eventModal, applyModal].forEach(closeModal);
-    } else if (lightbox && !lightbox.hidden) {
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "ArrowRight") stepLightbox(1);
-    }
+  starButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const value = Number(btn.dataset.star || 5);
+      if (ratingInput) ratingInput.value = String(value);
+      starButtons.forEach((b) => {
+        const active = Number(b.dataset.star) <= value;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+    });
   });
 
-  // Course quote form
+  reviewForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("#reviewName")?.value.trim() || "";
+    const tag = $("#reviewTag")?.value.trim() || "Student";
+    const rating = ratingInput?.value || "5";
+    const comment = $("#reviewComment")?.value.trim() || "";
+    sendWhatsApp(`Student Review\nName: ${name}\nBatch: ${tag}\nRating: ${rating}/5\nReview: ${comment}`);
+    showToast(reviewToast, "Opening WhatsApp so our team can add your review!");
+    reviewForm.reset();
+    if (ratingInput) ratingInput.value = "5";
+    starButtons.forEach((b) => {
+      b.classList.add("active");
+      b.setAttribute("aria-pressed", "true");
+    });
+  });
+
+  // Course quote form (contact.html -> WhatsApp or Email)
   const courseForm = $("#courseForm");
   const formToast = $("#formToast");
-
-  function showToast(msg) {
-    if (!formToast) return;
-    formToast.textContent = msg;
-    formToast.hidden = false;
-    setTimeout(() => (formToast.hidden = true), 5000);
-  }
 
   function getQuoteText() {
     const name = $("#name")?.value.trim() || "";
@@ -408,19 +430,37 @@ document.addEventListener("DOMContentLoaded", () => {
     const location = $("#location")?.value.trim() || "";
     const course = $("#course")?.value || "";
     const message = $("#message")?.value.trim() || "N/A";
-    return { course, text: `Course Inquiry\nName: ${name}\nEmail: ${email}\nMobile: ${mobile}\nLocation: ${location}\nCourse: ${course}\nMessage: ${message}` };
+    return {
+      course,
+      text: `Course Inquiry\nName: ${name}\nEmail: ${email}\nMobile: ${mobile}\nLocation: ${location}\nCourse: ${course}\nMessage: ${message}`
+    };
   }
 
   courseForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     sendWhatsApp(getQuoteText().text);
-    showToast("Opening WhatsApp with your inquiry...");
+    showToast(formToast, "Opening WhatsApp with your inquiry...");
   });
 
   $("#emailSubmitBtn")?.addEventListener("click", () => {
     if (!courseForm?.reportValidity()) return;
     const { course, text } = getQuoteText();
     sendEmail(`Course Inquiry - ${course}`, text);
-    showToast("Opening email app...");
+    showToast(formToast, "Opening your email app...");
+  });
+
+  // Internship update popup (home page bell button)
+  const notifModal = $("#notifModal");
+  $("#openNotifBtn")?.addEventListener("click", () => openModal(notifModal));
+  $$("[data-close-modal]").forEach((el) => el.addEventListener("click", () => closeModal(notifModal)));
+
+  // Close popups with Escape, switch photos with arrow keys
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      [lightbox, notifModal, eventModal, applyModal].forEach(closeModal);
+    } else if (lightbox && !lightbox.hidden) {
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    }
   });
 });

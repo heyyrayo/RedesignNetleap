@@ -218,6 +218,43 @@
             <div class="reviewer"><div class="avatar emerald">SA</div><div><h4>Sakshi Ahire</h4><span>Java Trainee</span></div></div>
           </article>
         </div>
+
+        <div class="review-submit-wrap reveal" id="shareReview">
+          <h3>Share Your Review</h3>
+          <p class="form-sub">Studied or interned at NetLeap? Send your feedback on WhatsApp so our team can add it here.</p>
+          <form id="reviewForm" class="smart-form">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="reviewName">Your Name</label>
+                <input type="text" id="reviewName" placeholder="e.g. Rohan Patil" required />
+              </div>
+              <div class="field">
+                <label for="reviewTag">Course / Batch (Optional)</label>
+                <input type="text" id="reviewTag" placeholder="e.g. Python Intern, Java Trainee" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Rating</label>
+              <input type="hidden" id="reviewRating" value="5" />
+              <div class="star-picker" id="starPicker" role="group" aria-label="Choose rating">
+                <button type="button" class="active" data-star="1" aria-label="1 star" aria-pressed="true"><i class="fas fa-star"></i></button>
+                <button type="button" class="active" data-star="2" aria-label="2 stars" aria-pressed="true"><i class="fas fa-star"></i></button>
+                <button type="button" class="active" data-star="3" aria-label="3 stars" aria-pressed="true"><i class="fas fa-star"></i></button>
+                <button type="button" class="active" data-star="4" aria-label="4 stars" aria-pressed="true"><i class="fas fa-star"></i></button>
+                <button type="button" class="active" data-star="5" aria-label="5 stars" aria-pressed="true"><i class="fas fa-star"></i></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="reviewComment">Your Experience</label>
+              <textarea id="reviewComment" rows="3" minlength="10" placeholder="Share how NetLeap helped your skills or career..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="fab fa-whatsapp"></i>
+              <span>Send Review on WhatsApp</span>
+            </button>
+            <p class="form-toast" id="reviewToast" hidden></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>

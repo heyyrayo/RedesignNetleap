@@ -2464,3 +2464,67 @@ html.js-ready .reveal:not(.in-view) {
   .lightbox-prev { left: 8px; }
   .lightbox-next { right: 8px; }
 }
+
+/* Form feedback */
+.form-toast.is-success {
+  color: var(--green);
+  border-color: rgba(21, 128, 61, 0.35);
+  background: rgba(21, 128, 61, 0.08);
+}
+
+.form-toast.is-error {
+  color: var(--red);
+  border-color: rgba(214, 40, 40, 0.35);
+  background: rgba(214, 40, 40, 0.08);
+}
+
+/* Share Your Review form (placements.html) */
+.review-submit-wrap {
+  max-width: 720px;
+  margin: 56px auto 0;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.review-submit-wrap h3 {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.review-submit-wrap .form-sub {
+  color: var(--text-soft);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.star-picker {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.star-picker button {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.star-picker button.active {
+  color: var(--gold);
+  border-color: rgba(217, 119, 6, 0.45);
+  background: rgba(217, 119, 6, 0.1);
+}
+
+@media (max-width: 640px) {
+  .review-submit-wrap {
+    padding: 24px 18px;
+  }
+}
