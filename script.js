@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Config: set window.NETLEAP_API_BASE before loading script.js when deploying online
+  // Config: live Render API by default; uses localhost:8080 when running locally
   const API_BASE =
     window.NETLEAP_API_BASE ||
     (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
       ? "http://localhost:8080"
-      : "");
+      : "https://netleap-api.onrender.com");
   const WHATSAPP_NUMBER = "918329349481";
   const CONTACT_EMAIL = "nitsmrkt@gmail.com";
 

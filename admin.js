@@ -1,12 +1,12 @@
 /* NetLeap Admin Portal — Connected to Spring Boot + PostgreSQL 19 API */
 document.addEventListener("DOMContentLoaded", () => {
   const TOKEN_KEY = "netleap-admin-jwt";
-  // Override window.NETLEAP_API_BASE in production before loading admin.js
+  // Live Render API by default; uses localhost:8080 when running locally
   const API_BASE =
     window.NETLEAP_API_BASE ||
     (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
       ? "http://localhost:8080"
-      : "");
+      : "https://netleap-api.onrender.com");
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
