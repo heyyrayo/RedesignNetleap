@@ -256,13 +256,28 @@
             <label for="applyDomain">Internship Domain</label>
             <input type="text" id="applyDomain" name="domain" readonly />
           </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="applicantDuration">Preferred Duration</label>
+              <select id="applicantDuration" name="duration">
+                <option value="45 Days">45 Days</option>
+                <option value="3 Months">3 Months</option>
+                <option value="6 Months" selected>6 Months</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="applyBranch">Preferred Branch</label>
+              <select id="applyBranch" name="branch">
+                <option value="">Any / Online</option>
+                <option value="1">Nashik HQ</option>
+                <option value="2">Sangamner</option>
+                <option value="3">Sambhaji Nagar</option>
+              </select>
+            </div>
+          </div>
           <div class="field">
-            <label for="applicantDuration">Preferred Duration</label>
-            <select id="applicantDuration" name="duration">
-              <option value="45 Days">45 Days</option>
-              <option value="3 Months">3 Months</option>
-              <option value="6 Months" selected>6 Months</option>
-            </select>
+            <label for="applicantEducation">Qualification (Optional)</label>
+            <input type="text" id="applicantEducation" name="education" placeholder="e.g. BE Computer, BCS, MCA" />
           </div>
           <div class="field">
             <label for="applicantName">Full Name</label>
@@ -277,7 +292,7 @@
             <input type="tel" id="applicantPhone" name="phone" placeholder="10-digit mobile number" pattern="[0-9+\s-]{10,}" required />
           </div>
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-full"><i class="fab fa-whatsapp"></i> Send on WhatsApp</button>
+            <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> Submit Application</button>
             <button type="button" id="applyEmailBtn" class="btn btn-glass btn-full"><i class="fas fa-envelope"></i> Send Email</button>
           </div>
           <p class="form-toast" id="applyToast" hidden></p>

@@ -66,12 +66,13 @@ html[data-theme="dark"] {
 
 html {
   scroll-behavior: smooth;
+  font-size: 90%;
 }
 
 body {
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--text);
   background: var(--bg);
   overflow-x: hidden;
@@ -108,13 +109,13 @@ ul {
 /* Layout helpers */
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 .section {
-  padding: 84px 0;
+  padding: 68px 0;
   position: relative;
 }
 
@@ -240,7 +241,7 @@ ul {
   position: sticky;
   top: 0;
   z-index: 900;
-  padding: 12px 16px 0;
+  padding: 12px 28px 0;
   background: transparent;
   pointer-events: none;
   transition: padding 0.25s ease;
@@ -255,11 +256,11 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1280px;
+  max-width: 1180px;
   margin: 0 auto;
-  height: 74px;
-  padding: 0 14px 0 18px;
-  gap: 18px;
+  height: 66px;
+  padding: 0 12px 0 16px;
+  gap: 16px;
   border-radius: 999px;
   background: var(--nav-bg);
   border: 1px solid var(--border-strong);
@@ -576,13 +577,13 @@ ul {
 
 /* Home hero */
 .hero {
-  padding: 64px 0 60px;
+  padding: 40px 0 38px;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: 52px;
+  gap: 44px;
   align-items: center;
 }
 
@@ -735,7 +736,7 @@ ul {
 
 /* Alumni companies marquee & grid */
 .partners-strip {
-  padding: 36px 0 48px;
+  padding: 26px 0 34px;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--bg-alt);
@@ -743,12 +744,12 @@ ul {
 
 .partners-label {
   text-align: center;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-soft);
-  margin-bottom: 26px;
+  margin-bottom: 18px;
 }
 
 .marquee-shell {
@@ -2417,7 +2418,9 @@ html.js-ready .reveal:not(.in-view) {
 }
 
 @media (max-width: 640px) {
-  .section { padding: 56px 0; }
+  html { font-size: 100%; }
+  .site-header { padding: 10px 12px 0; }
+  .section { padding: 52px 0; }
   .hero { padding: 38px 0 42px; }
   .page-hero { padding: 40px 0 32px; }
 

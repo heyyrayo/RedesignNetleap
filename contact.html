@@ -72,18 +72,6 @@
   </header>
 
   <main>
-    <!-- Page Hero -->
-    <section class="page-hero">
-      <div class="container page-hero-inner">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span>/</span>
-          <span>Contact</span>
-        </nav>
-        <h1>Get <span class="text-gradient">Course Details</span></h1>
-        <p>Reach out for batch schedules, curriculum roadmaps, transparent fees, or free 1-on-1 career counseling.</p>
-      </div>
-    </section>
 
     <!-- Enrollment Form + Steps -->
     <section class="section">
@@ -130,7 +118,7 @@
 
         <div class="quote-form-card reveal">
           <h3>Request Batch &amp; Fee Details</h3>
-          <p class="form-sub">Send your inquiry on WhatsApp or Email</p>
+          <p class="form-sub">Submit your inquiry online &mdash; saved with a reference number (plus WhatsApp option)</p>
 
           <form id="courseForm" class="smart-form">
             <div class="form-grid-2">
@@ -155,30 +143,41 @@
               </div>
             </div>
 
-            <div class="field">
-              <label for="course">Interested Course</label>
-              <select id="course" name="Course" required>
-                <option value="" selected disabled>Select a Course</option>
-                <option value="C,C++">C, C++</option>
-                <option value="JAVA">JAVA (Core, Advanced)</option>
-                <option value="DotNet">DotNet (ASP, C#)</option>
-                <option value="Web">HTML, CSS, Bootstrap, PHP, JavaScript</option>
-                <option value="MERN">Angular, Node, React</option>
-                <option value="DB">MySQL, MongoDB, Oracle</option>
-                <option value="Python">Python (Basic/Advanced)</option>
-                <option value="AI/ML">AI/ML</option>
-                <option value="Data">Data Science / Data Analytics</option>
-                <option value="Testing">Software Testing</option>
-                <option value="MSOffice">MS-Office Tools</option>
-                <option value="Hardware">Hardware</option>
-                <option value="Networking">Networking</option>
-                <option value="OS">Operating System</option>
-                <option value="CCNA">CCNA</option>
-                <option value="MCSA">MCSA</option>
-                <option value="Redhat">Redhat (RHCSA | RHCE)</option>
-                <option value="Cloud">Cloud (AWS | Azure)</option>
-                <option value="Cyber Security">Cyber Security</option>
-              </select>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="course">Interested Course</label>
+                <select id="course" name="Course" required>
+                  <option value="" selected disabled>Select a Course</option>
+                  <option value="C,C++">C, C++</option>
+                  <option value="JAVA">JAVA (Core, Advanced)</option>
+                  <option value="DotNet">DotNet (ASP, C#)</option>
+                  <option value="Web">HTML, CSS, Bootstrap, PHP, JavaScript</option>
+                  <option value="MERN">Angular, Node, React</option>
+                  <option value="DB">MySQL, MongoDB, Oracle</option>
+                  <option value="Python">Python (Basic/Advanced)</option>
+                  <option value="AI/ML">AI/ML</option>
+                  <option value="Data">Data Science / Data Analytics</option>
+                  <option value="Testing">Software Testing</option>
+                  <option value="MSOffice">MS-Office Tools</option>
+                  <option value="Hardware">Hardware</option>
+                  <option value="Networking">Networking</option>
+                  <option value="OS">Operating System</option>
+                  <option value="CCNA">CCNA</option>
+                  <option value="MCSA">MCSA</option>
+                  <option value="Redhat">Redhat (RHCSA | RHCE)</option>
+                  <option value="Cloud">Cloud (AWS | Azure)</option>
+                  <option value="Cyber Security">Cyber Security</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="branch">Preferred Branch (Optional)</label>
+                <select id="branch" name="Branch">
+                  <option value="">Any Branch</option>
+                  <option value="1">Nashik Headquarters</option>
+                  <option value="2">Sangamner Branch</option>
+                  <option value="3">Chhatrapati Sambhaji Nagar Branch</option>
+                </select>
+              </div>
             </div>
 
             <div class="field">
@@ -188,8 +187,8 @@
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary btn-lg btn-full">
-                <i class="fab fa-whatsapp"></i>
-                <span>Send via WhatsApp</span>
+                <i class="fas fa-paper-plane"></i>
+                <span>Submit Inquiry</span>
               </button>
               <button type="button" id="emailSubmitBtn" class="btn btn-glass btn-lg btn-full">
                 <i class="fas fa-envelope"></i>

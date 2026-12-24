@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | NetLeap IT Training &amp; Solutions</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="logo2.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+  <script>(function(){try{var t=localStorage.getItem("netleap-theme-v2");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+  <link href="style.css" rel="stylesheet" />
+  <link href="admin.css" rel="stylesheet" />
+</head>
+
+<body class="ap-body">
+
+  <!-- Staff Sign-In Screen (real JWT auth) -->
+  <section class="ap-login-screen" id="loginScreen">
+    <div class="ap-login-card">
+      <div class="ap-login-brand">
+        <span class="ap-logo-box"><img src="logo2.jpg" alt="NetLeap Logo" /></span>
+        <div>
+          <strong>NetLeap</strong>
+          <span>Admin Portal</span>
+        </div>
+      </div>
+
+      <h1>Staff Sign In</h1>
+      <p class="ap-login-sub">Sign in with your NetLeap staff or admin account to manage leads and website content.</p>
+
+      <form id="loginForm" class="ap-form">
+        <div class="ap-field">
+          <label for="loginEmail">Work Email</label>
+          <input type="email" id="loginEmail" placeholder="admin@netleapsolutions.com" autocomplete="username" required />
+        </div>
+        <div class="ap-field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="ap-btn ap-btn-primary ap-btn-full" id="loginBtn">
+          <i class="fas fa-sign-in-alt"></i>
+          <span>Sign In</span>
+        </button>
+        <p id="loginError" class="ap-subtle-note" style="color:var(--red);margin:4px 0 0;" hidden></p>
+      </form>
+
+      <a href="index.html" class="ap-back-link"><i class="fas fa-arrow-left"></i> Back to Website</a>
+    </div>
+  </section>
+
+  <!-- Main Admin App Shell -->
+  <div class="ap-shell" id="appShell" hidden>
+    <div class="ap-sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="ap-sidebar" id="sidebar" aria-label="Admin navigation">
+      <div class="ap-sidebar-head">
+        <a href="index.html" class="ap-brand" title="Back to NetLeap website">
+          <span class="ap-logo-box"><img src="logo2.jpg" alt="NetLeap Logo" /></span>
+          <div class="ap-brand-copy">
+            <strong>NetLeap</strong>
+            <span>Admin Portal</span>
+          </div>
+        </a>
+        <button type="button" class="ap-icon-btn ap-mobile-only" id="closeSidebarBtn" aria-label="Close menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="ap-nav">
+        <div class="ap-nav-group">
+          <button type="button" class="ap-nav-item active" data-view="overview">
+            <i class="fas fa-th-large"></i>
+            <span>Overview</span>
+          </button>
+        </div>
+
+        <div class="ap-nav-group">
+          <div class="ap-nav-label">Student Leads</div>
+          <button type="button" class="ap-nav-item" data-view="inquiries">
+            <i class="fas fa-inbox"></i>
+            <span>Course Inquiries</span>
+            <span class="ap-nav-badge" id="badgeInquiries">0</span>
+          </button>
+          <button type="button" class="ap-nav-item" data-view="internships">
+            <i class="fas fa-briefcase"></i>
+            <span>Internships</span>
+            <span class="ap-nav-badge" id="badgeInternships">0</span>
+          </button>
+        </div>
+
+        <div class="ap-nav-group">
+          <div class="ap-nav-label">Website Content</div>
+          <button type="button" class="ap-nav-item" data-view="courses">
+            <i class="fas fa-book-open"></i>
+            <span>Courses</span>
+          </button>
+          <button type="button" class="ap-nav-item" data-view="domains">
+            <i class="fas fa-laptop-code"></i>
+            <span>Internship Domains</span>
+          </button>
+          <button type="button" class="ap-nav-item" data-view="reviews">
+            <i class="fas fa-star"></i>
+            <span>Reviews</span>
+            <span class="ap-nav-badge gold" id="badgeReviews">0</span>
+          </button>
+          <button type="button" class="ap-nav-item" data-view="events">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Events</span>
+          </button>
+          <button type="button" class="ap-nav-item" data-view="gallery">
+            <i class="fas fa-images"></i>
+            <span>Gallery</span>
+          </button>
+          <button type="button" class="ap-nav-item" data-view="team">
+            <i class="fas fa-users"></i>
+            <span>Faculty Team</span>
+          </button>
+        </div>
+
+        <div class="ap-nav-group">
+          <div class="ap-nav-label">Institute</div>
+          <button type="button" class="ap-nav-item" data-view="branches">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Branches</span>
+          </button>
+          <button type="button" class="ap-nav-item" data-view="placements">
+            <i class="fas fa-award"></i>
+            <span>Placements</span>
+          </button>
+          <button type="button" class="ap-nav-item" data-view="users">
+            <i class="fas fa-user-shield"></i>
+            <span>Admin Users</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="ap-sidebar-foot">
+        <a href="index.html" class="ap-foot-link"><i class="fas fa-external-link-alt"></i> <span>Open Website</span></a>
+        <button type="button" class="ap-foot-link" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="ap-main-wrap">
+      <!-- Topbar -->
+      <header class="ap-topbar">
+        <div class="ap-topbar-left">
+          <button type="button" class="ap-icon-btn ap-mobile-only" id="openSidebarBtn" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h1 id="pageTitle">Overview</h1>
+            <p id="pageSubtitle">Summary of all 12 tables from your NetLeap database design</p>
+          </div>
+        </div>
+
+        <div class="ap-topbar-right">
+          <span class="ap-badge info" id="currentUserChip">admin</span>
+          <button type="button" class="ap-btn ap-btn-outline ap-btn-sm" id="refreshBtn" title="Refresh from PostgreSQL">
+            <i class="fas fa-sync-alt"></i>
+            <span class="ap-hide-sm">Refresh</span>
+          </button>
+          <button type="button" class="ap-icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Theme" title="Switch theme">
+            <i class="fas fa-moon" id="themeIcon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="ap-content">
+
+        <!-- 1. Overview -->
+        <section class="ap-view" data-section="overview">
+          <div class="ap-kpi-grid" id="kpiGrid"></div>
+
+          <div class="ap-overview-grid">
+            <div class="ap-card">
+              <div class="ap-card-head">
+                <div>
+                  <h2>Recent Course Inquiries</h2>
+                  <p>Latest leads waiting for follow-up</p>
+                </div>
+                <button type="button" class="ap-link-btn" data-jump="inquiries">View all <i class="fas fa-arrow-right"></i></button>
+              </div>
+              <div class="ap-table-wrap">
+                <table class="ap-table">
+                  <thead>
+                    <tr><th>Student</th><th>Course</th><th>Branch</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="overviewInquiriesBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ap-card">
+              <div class="ap-card-head">
+                <div>
+                  <h2>Quick Actions</h2>
+                  <p>Common tasks for NetLeap staff</p>
+                </div>
+              </div>
+              <div class="ap-quick-grid">
+                <button type="button" class="ap-quick-btn" data-action="add-course">
+                  <span class="ap-quick-icon red"><i class="fas fa-plus"></i></span>
+                  <div><strong>Add Course</strong><span>NCIIP+ or NCIIA+ track</span></div>
+                </button>
+                <button type="button" class="ap-quick-btn" data-action="add-event">
+                  <span class="ap-quick-icon blue"><i class="fas fa-calendar-plus"></i></span>
+                  <div><strong>Add Event</strong><span>Bootcamp, workshop or seminar</span></div>
+                </button>
+                <button type="button" class="ap-quick-btn" data-jump="reviews">
+                  <span class="ap-quick-icon gold"><i class="fas fa-star"></i></span>
+                  <div><strong>Moderate Reviews</strong><span id="quickPendingReviews">Approve pending feedback</span></div>
+                </button>
+                <button type="button" class="ap-quick-btn" data-jump="internships">
+                  <span class="ap-quick-icon green"><i class="fas fa-briefcase"></i></span>
+                  <div><strong>Review Internships</strong><span>Shortlist new applicants</span></div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ap-card">
+            <div class="ap-card-head">
+              <div>
+                <h2>Database Tables Connected in This Portal</h2>
+                <p>Matches your approved PostgreSQL 19 <code>netleap</code> schema (3 phases, 12 tables)</p>
+              </div>
+            </div>
+            <div class="ap-phase-grid" id="phaseSummary"></div>
+          </div>
+        </section>
+
+        <!-- 2. Course Inquiries -->
+        <section class="ap-view" data-section="inquiries" hidden>
+          <div class="ap-card">
+            <div class="ap-toolbar">
+              <div class="ap-search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" id="inquirySearch" placeholder="Search student, phone, email, course..." />
+              </div>
+              <div class="ap-filters">
+                <select id="inquiryStatusFilter" aria-label="Filter by status">
+                  <option value="all">All Statuses</option>
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="enrolled">Enrolled</option>
+                  <option value="closed">Closed</option>
+                </select>
+                <select id="inquiryBranchFilter" aria-label="Filter by branch">
+                  <option value="all">All Branches</option>
+                </select>
+              </div>
+            </div>
+            <div class="ap-table-wrap">
+              <table class="ap-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Course &amp; City</th>
+                    <th>Branch</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Internship Applications -->
+        <section class="ap-view" data-section="internships" hidden>
+          <div class="ap-card">
+            <div class="ap-toolbar">
+              <div class="ap-search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" id="internshipSearch" placeholder="Search applicant, domain, phone..." />
+              </div>
+              <div class="ap-filters">
+                <select id="internshipStatusFilter" aria-label="Filter by status">
+                  <option value="all">All Statuses</option>
+                  <option value="new">New</option>
+                  <option value="shortlisted">Shortlisted</option>
+                  <option value="joined">Joined</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+                <select id="internshipDurationFilter" aria-label="Filter by duration">
+                  <option value="all">All Durations</option>
+                  <option value="45 Days">45 Days</option>
+                  <option value="3 Months">3 Months</option>
+                  <option value="6 Months">6 Months</option>
+                </select>
+              </div>
+            </div>
+            <div class="ap-table-wrap">
+              <table class="ap-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Applicant</th>
+                    <th>Domain</th>
+                    <th>Duration</th>
+                    <th>Branch</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="internshipsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Courses -->
+        <section class="ap-view" data-section="courses" hidden>
+          <div class="ap-card">
+            <div class="ap-toolbar">
+              <div class="ap-pill-tabs" id="courseTrackTabs">
+                <button type="button" class="ap-pill active" data-track="all">All</button>
+                <button type="button" class="ap-pill" data-track="nciip">NCIIP+ Programming &amp; Data</button>
+                <button type="button" class="ap-pill" data-track="nciia">NCIIA+ Infra &amp; Security</button>
+              </div>
+              <div class="ap-filters">
+                <div class="ap-search-box compact">
+                  <i class="fas fa-search"></i>
+                  <input type="search" id="courseSearch" placeholder="Search courses..." />
+                </div>
+                <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" data-action="add-course">
+                  <i class="fas fa-plus"></i> Add Course
+                </button>
+              </div>
+            </div>
+            <div class="ap-table-wrap">
+              <table class="ap-table">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Code</th>
+                    <th>Track</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="coursesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Internship Domains -->
+        <section class="ap-view" data-section="domains" hidden>
+          <div class="ap-card">
+            <div class="ap-toolbar">
+              <p class="ap-toolbar-note">Open domains shown on <code>career.html</code></p>
+              <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" data-action="add-domain">
+                <i class="fas fa-plus"></i> Add Domain
+              </button>
+            </div>
+            <div class="ap-table-wrap">
+              <table class="ap-table">
+                <thead>
+                  <tr>
+                    <th>Domain</th>
+                    <th>Durations</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="domainsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Reviews -->
+        <section class="ap-view" data-section="reviews" hidden>
+          <div class="ap-card">
+            <div class="ap-toolbar">
+              <div class="ap-pill-tabs" id="reviewFilterTabs">
+                <button type="button" class="ap-pill active" data-review-filter="all">All</button>
+                <button type="button" class="ap-pill" data-review-filter="pending">Pending Approval</button>
+                <button type="button" class="ap-pill" data-review-filter="approved">Approved</button>
+              </div>
+            </div>
+            <div class="ap-review-list" id="reviewsList"></div>
+          </div>
+        </section>
+
+        <!-- 7. Events -->
+        <section class="ap-view" data-section="events" hidden>
+          <div class="ap-card">
+            <div class="ap-toolbar">
+              <div class="ap-pill-tabs" id="eventFilterTabs">
+                <button type="button" class="ap-pill active" data-event-filter="all">All</button>
+                <button type="button" class="ap-pill" data-event-filter="bootcamp">Bootcamps</button>
+                <button type="button" class="ap-pill" data-event-filter="workshop">Workshops</button>
+                <button type="button" class="ap-pill" data-event-filter="seminar">Seminars</button>
+              </div>
+              <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" data-action="add-event">
+                <i class="fas fa-plus"></i> Add Event
+              </button>
+            </div>
+            <div class="ap-events-grid" id="eventsGrid"></div>
+          </div>
+        </section>
+
+        <!-- 8. Gallery -->
+        <section class="ap-view" data-section="gallery" hidden>
+          <div class="ap-card">
+            <div class="ap-toolbar">
+              <div class="ap-pill-tabs" id="galleryFilterTabs">
+                <button type="button" class="ap-pill active" data-gallery-filter="all">All</button>
+                <button type="button" class="ap-pill" data-gallery-filter="industry">Industry</button>
+                <button type="button" class="ap-pill" data-gallery-filter="internship">Internship</button>
+                <button type="button" class="ap-pill" data-gallery-filter="placement">Placement</button>
+                <button type="button" class="ap-pill" data-gallery-filter="memories">Memories</button>
+                <button type="button" class="ap-pill" data-gallery-filter="mou">MOU</button>
+              </div>
+              <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" data-action="add-gallery">
+                <i class="fas fa-plus"></i> Add Photo URL
+              </button>
+            </div>
+            <div class="ap-media-grid" id="galleryGrid"></div>
+          </div>
+        </section>
+
+        <!-- 9. Faculty Team -->
+        <section class="ap-view" data-section="team" hidden>
+          <div class="ap-card">
+            <div class="ap-toolbar">
+              <p class="ap-toolbar-note">Faculty cards displayed on <code>about.html</code></p>
+              <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" data-action="add-team">
+                <i class="fas fa-plus"></i> Add Member
+              </button>
+            </div>
+            <div class="ap-team-grid" id="teamGrid"></div>
+          </div>
+        </section>
+
+        <!-- 10. Branches -->
+        <section class="ap-view" data-section="branches" hidden>
+          <div class="ap-card">
+            <div class="ap-toolbar">
+              <p class="ap-toolbar-note">All NetLeap centers across Maharashtra</p>
+              <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" data-action="add-branch">
+                <i class="fas fa-plus"></i> Add Branch
+              </button>
+            </div>
+            <div class="ap-branch-grid" id="branchesGrid"></div>
+          </div>
+        </section>
+
+        <!-- 11. Placements & Hiring Companies -->
+        <section class="ap-view" data-section="placements" hidden>
+          <div class="ap-card">
+            <div class="ap-card-head">
+              <div>
+                <h2>Hiring Companies (<code>hiring_companies</code>)</h2>
+                <p>Partner logos displayed on Home and Placements pages</p>
+              </div>
+              <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" data-action="add-company">
+                <i class="fas fa-plus"></i> Add Company
+              </button>
+            </div>
+            <div class="ap-logo-grid" id="companiesGrid"></div>
+          </div>
+
+          <div class="ap-card">
+            <div class="ap-card-head">
+              <div>
+                <h2>Placed Students Wall (<code>placements</code>)</h2>
+                <p>Posters shown on <code>placements.html</code></p>
+              </div>
+              <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" data-action="add-placement">
+                <i class="fas fa-plus"></i> Add Placement
+              </button>
+            </div>
+            <div class="ap-media-grid" id="placementsGrid"></div>
+          </div>
+        </section>
+
+        <!-- 12. Admin Users -->
+        <section class="ap-view" data-section="users" hidden>
+          <div class="ap-card">
+            <div class="ap-card-head">
+              <div>
+                <h2>Admin &amp; Staff Accounts (<code>admin_users</code>)</h2>
+                <p>Passwords are stored securely using BCrypt hashes in PostgreSQL (admin role only)</p>
+              </div>
+              <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" id="addUserBtn" data-action="add-user">
+                <i class="fas fa-user-plus"></i> Add Account
+              </button>
+            </div>
+            <div id="usersContainer"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Add / Edit / Details Modal -->
+  <div class="ap-modal" id="apModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="ap-modal-backdrop" data-close-modal></div>
+    <div class="ap-modal-box">
+      <div class="ap-modal-head">
+        <h2 id="modalTitle">Modal</h2>
+        <button type="button" class="ap-icon-btn" data-close-modal aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="ap-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="ap-toast" id="apToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>
