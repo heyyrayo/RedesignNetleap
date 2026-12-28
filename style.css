@@ -281,45 +281,38 @@ ul {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
   flex-shrink: 0;
 }
 
 .brand-logo-wrap {
-  width: 50px;
-  height: 50px;
-  padding: 3px;
-  border-radius: 12px;
-  background: #fff;
-  border: 1px solid var(--border);
+  width: auto;
+  height: 52px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
+html[data-theme="dark"] .brand-logo-wrap {
+  background: #fff;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
 .brand-logo-wrap img {
-  width: 100%;
+  width: auto;
   height: 100%;
+  max-width: 210px;
   object-fit: contain;
-  border-radius: 8px;
+  display: block;
 }
 
+/* Hide duplicate text next to the full logo image */
 .brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.brand-text strong {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.brand-text span {
-  font-size: 0.8rem;
-  color: var(--text-soft);
+  display: none;
 }
 
 .nav-links {
@@ -2019,6 +2012,14 @@ ul {
 }
 
 .footer-brand { margin-bottom: 14px; }
+.footer-brand .brand-logo-wrap {
+  height: 62px;
+  padding: 4px 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.footer-brand .brand-logo-wrap img { max-width: 220px; }
 .footer-about { font-size: 0.94rem; color: var(--text-soft); margin-bottom: 16px; }
 
 .footer-contact-links {
@@ -2426,6 +2427,8 @@ html.js-ready .reveal:not(.in-view) {
 @media (max-width: 640px) {
   html { font-size: 100%; }
   .site-header { padding: 10px 12px 0; }
+  .brand-logo-wrap { height: 42px; padding: 2px 4px; }
+  .brand-logo-wrap img { max-width: 155px; }
   .section { padding: 52px 0; }
   .hero { padding: 38px 0 42px; }
   .page-hero { padding: 40px 0 32px; }
