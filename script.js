@@ -340,6 +340,41 @@ document.addEventListener("DOMContentLoaded", () => {
     }).catch(() => {});
   }
 
+  // Shared card builders (reused across Home, Courses, and Placements)
+  const avatarColors = ["coral", "cyan", "violet", "emerald"];
+
+  function renderCourseCard(c, withCategory = false) {
+    const track = c.track === "nciia" ? "nciia" : "nciip";
+    const catAttr = withCategory ? ` data-category="${track}"` : "";
+    return `
+      <article class="course-card"${catAttr}>
+        <div class="course-media">
+          <img src="${esc(safeImg(c.imageUrl))}" alt="${esc(c.title)}" loading="lazy" />
+          <span class="track-badge ${track === "nciia" ? "cyan" : "coral"}">${track === "nciia" ? "NCIIA+" : "NCIIP+"}</span>
+        </div>
+        <div class="course-body">
+          <h3>${esc(c.title)}</h3>
+          <p>${esc(c.description)}</p>
+          <button type="button" class="course-cta inquire-btn" data-select="${esc(c.code)}">
+            <span>Inquire Now</span> <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </article>`;
+  }
+
+  function renderReviewCard(r, i) {
+    return `
+      <article class="review-card">
+        <i class="fas fa-quote-right quote-mark"></i>
+        <div class="stars">${renderStars(r.rating)}</div>
+        <p>${esc(r.comment)}</p>
+        <div class="reviewer">
+          <div class="avatar ${avatarColors[i % avatarColors.length]}">${esc(initials(r.studentName))}</div>
+          <div><h4>${esc(r.studentName)}</h4><span>${esc(r.tag || "Student")}</span></div>
+        </div>
+      </article>`;
+  }
+
   // Home page Popular Courses live count & cards (when not on courses.html)
   const homeCoursesGrid = !$("#coursesGrid") ? $(".courses-grid") : null;
   if (homeCoursesGrid) {
@@ -354,23 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
           p.textContent = p.textContent.replace(/View all \d+ programs/i, `View all ${total} programs`);
         }
       });
-      homeCoursesGrid.innerHTML = courses.slice(0, 6).map((c) => {
-        const track = c.track === "nciia" ? "nciia" : "nciip";
-        return `
-          <article class="course-card">
-            <div class="course-media">
-              <img src="${esc(safeImg(c.imageUrl))}" alt="${esc(c.title)}" loading="lazy" />
-              <span class="track-badge ${track === "nciia" ? "cyan" : "coral"}">${track === "nciia" ? "NCIIA+" : "NCIIP+"}</span>
-            </div>
-            <div class="course-body">
-              <h3>${esc(c.title)}</h3>
-              <p>${esc(c.description)}</p>
-              <button type="button" class="course-cta inquire-btn" data-select="${esc(c.code)}">
-                <span>Inquire Now</span> <i class="fas fa-arrow-right"></i>
-              </button>
-            </div>
-          </article>`;
-      }).join("");
+      homeCoursesGrid.innerHTML = courses.slice(0, 6).map((c) => renderCourseCard(c, false)).join("");
       bindInquireButtons(homeCoursesGrid);
     }).catch(() => {});
   }
@@ -378,19 +397,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Home page Student Voices teaser (latest 3 approved reviews)
   const homeReviewsGrid = !$("#reviews") ? $(".reviews-grid") : null;
   if (homeReviewsGrid) {
-    const colors = ["coral", "cyan", "violet", "emerald"];
     api("/api/reviews").then((list) => {
       if (!Array.isArray(list) || !list.length) return;
-      homeReviewsGrid.innerHTML = list.slice(0, 3).map((r, i) => `
-        <article class="review-card">
-          <i class="fas fa-quote-right quote-mark"></i>
-          <div class="stars">${renderStars(r.rating)}</div>
-          <p>${esc(r.comment)}</p>
-          <div class="reviewer">
-            <div class="avatar ${colors[i % colors.length]}">${esc(initials(r.studentName))}</div>
-            <div><h4>${esc(r.studentName)}</h4><span>${esc(r.tag || "Student")}</span></div>
-          </div>
-        </article>`).join("");
+      homeReviewsGrid.innerHTML = list.slice(0, 3).map((r, i) => renderReviewCard(r, i)).join("");
     }).catch(() => {});
   }
 
@@ -436,23 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     api("/api/courses").then((courses) => {
       if (!Array.isArray(courses) || !courses.length) return;
-      coursesGrid.innerHTML = courses.map((c) => {
-        const track = c.track === "nciia" ? "nciia" : "nciip";
-        return `
-          <article class="course-card" data-category="${track}">
-            <div class="course-media">
-              <img src="${esc(safeImg(c.imageUrl))}" alt="${esc(c.title)}" loading="lazy" />
-              <span class="track-badge ${track === "nciia" ? "cyan" : "coral"}">${track === "nciia" ? "NCIIA+" : "NCIIP+"}</span>
-            </div>
-            <div class="course-body">
-              <h3>${esc(c.title)}</h3>
-              <p>${esc(c.description)}</p>
-              <button type="button" class="course-cta inquire-btn" data-select="${esc(c.code)}">
-                <span>Inquire Now</span> <i class="fas fa-arrow-right"></i>
-              </button>
-            </div>
-          </article>`;
-      }).join("");
+      coursesGrid.innerHTML = courses.map((c) => renderCourseCard(c, true)).join("");
       const counts = {
         all: courses.length,
         nciip: courses.filter((c) => c.track === "nciip").length,
@@ -667,19 +660,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const reviewsGrid = $("#reviews .reviews-grid");
   if (reviewsGrid) {
-    const colors = ["coral", "cyan", "violet", "emerald"];
     api("/api/reviews").then((list) => {
       if (!Array.isArray(list) || !list.length) return;
-      reviewsGrid.innerHTML = list.map((r, i) => `
-        <article class="review-card">
-          <i class="fas fa-quote-right quote-mark"></i>
-          <div class="stars">${renderStars(r.rating)}</div>
-          <p>${esc(r.comment)}</p>
-          <div class="reviewer">
-            <div class="avatar ${colors[i % colors.length]}">${esc(initials(r.studentName))}</div>
-            <div><h4>${esc(r.studentName)}</h4><span>${esc(r.tag || "Student")}</span></div>
-          </div>
-        </article>`).join("");
+      reviewsGrid.innerHTML = list.map((r, i) => renderReviewCard(r, i)).join("");
     }).catch(() => {});
   }
 
