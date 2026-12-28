@@ -91,19 +91,25 @@ document.addEventListener("DOMContentLoaded", () => {
     setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
 
+  // Normalize URLs so active highlights work on both localhost (*.html) and Netlify clean URLs (/*)
+  function pageKey(rawPath) {
+    const clean = String(rawPath || "").split(/[?#]/)[0].replace(/\/+$/, "");
+    const last = clean.split("/").pop().replace(/\.html$/i, "").toLowerCase();
+    return last || "index";
+  }
+
   // Active navbar link and More dropdown
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const currentKey = pageKey(window.location.pathname);
   const moreDropdown = $("#navMore");
   const moreBtn = $(".nav-dropdown-btn", moreDropdown || document);
 
   $$(".nav-links > a.nav-link").forEach((link) => {
-    const href = link.getAttribute("href");
-    if (href === currentPage || (currentPage === "" && href === "index.html")) link.classList.add("active");
+    if (pageKey(link.getAttribute("href")) === currentKey) link.classList.add("active");
   });
 
   $$(".nav-dropdown-menu .dropdown-item").forEach((item) => {
-    const href = item.getAttribute("href");
-    if (href === currentPage || (currentPage === "internship.html" && href === "career.html")) {
+    const itemKey = pageKey(item.getAttribute("href"));
+    if (itemKey === currentKey || (currentKey === "internship" && itemKey === "career")) {
       item.classList.add("active");
       moreBtn?.classList.add("active");
     }
@@ -340,7 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
     api("/api/courses").then((courses) => {
       if (!Array.isArray(courses) || !courses.length) return;
       const total = courses.length;
-      $$('a[href="courses.html"].btn-primary span').forEach((sp) => {
+      $$('a.btn-primary[href*="courses"] span').forEach((sp) => {
         if (/View All \d+ Courses/i.test(sp.textContent)) sp.textContent = `View All ${total} Courses`;
       });
       $$(".section-desc").forEach((p) => {
